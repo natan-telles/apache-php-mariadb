@@ -12,8 +12,9 @@
 
     <div class="container">
         <header>
-            <div><h1>👥 Painel Administrativo</h1></div>
+            <div><h1>👥 Painel Administrativo de Guaratinguetá</h1></div>
             <div class="badge"><span class="pulse"></span>Ambiente Docker Ativo</div>
+            <img src="bandeira.webp" alt="" width=100 height=100>
         </header>
 
         <div class="grid">
@@ -74,23 +75,28 @@
                 clientes.forEach(c => {
                     tbody.innerHTML += `
                         <tr>
-                            <td style="padding-left: 1.5rem;">
-                                <div class="profile-cell">
-                                    <div class="avatar">${c.nome.charAt(0)}</div>
-                                    <div>
-                                        <div class="client-name">${c.nome}</div>
-                                        <div class="client-id">ID: #${c.id}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="client-email">${c.email}</div>
-                                <div class="client-phone">📞 ${c.telefone}</div>
-                            </td>
-                            <td style="text-align: right; padding-right: 1.5rem;">
-                                <button onclick="deletarCliente(${c.id})" class="btn-delete">Excluir</button>
-                            </td>
-                        </tr>`;
+            <td style="padding-left: 1.5rem;">
+                <div class="profile-cell">
+                    <!-- A imagem agora ganha a classe avatar e a propriedade object-fit -->
+                    <img src="linus.webp" class="avatar" alt="${c.nome}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    
+                    <!-- Letras de segurança caso a imagem falhe ou não exista -->
+                    <div class="avatar" style="display: none;">${c.nome.charAt(0)}</div>
+                    
+                    <div>
+                        <div class="client-name">${c.nome}</div>
+                        <div class="client-id">ID: #${c.id}</div>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <div class="client-email">${c.email}</div>
+                <div class="client-phone">📞 ${c.telefone}</div>
+            </td>
+            <td style="text-align: right; padding-right: 1.5rem;">
+                <button onclick="deletarCliente(${c.id})" class="btn-delete">Excluir</button>
+            </td>
+        </tr>`;
                 });
             } catch (err) { console.error(err); }
         }
